@@ -7,7 +7,44 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
         <copyright>starrydream</copyright>
-        <lastBuildDate>Fri, 06 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://starrydreamawa.github.io/hugo-stack.github.io/categories/%E5%AD%A6%E4%B9%A0/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 13 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://starrydreamawa.github.io/hugo-stack.github.io/categories/%E5%AD%A6%E4%B9%A0/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>261113</title>
+        <link>https://starrydreamawa.github.io/hugo-stack.github.io/p/261113/</link>
+        <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://starrydreamawa.github.io/hugo-stack.github.io/p/261113/</guid>
+        <description>&lt;img src="https://starrydreamawa.github.io/hugo-stack.github.io/title.jpg" alt="Featured image of post 261113" /&gt;&lt;h1 id=&#34;之前的总结&#34;&gt;之前的总结
+&lt;/h1&gt;&lt;p&gt;Nano-EmoX：多维度分层训练，拼很多模型，使用expert融合视频与音频，用gating网络给权重来强调特征&lt;/p&gt;
+&lt;p&gt;ERV：处理一致性问题，强化学习、专门训练ERV分类器，GRPO&lt;/p&gt;
+&lt;p&gt;JoPR：对话情绪感知，课程学习，由浅入深，对答案给予分层奖励&lt;/p&gt;
+&lt;p&gt;AffectGPT：强化学习的奖励函数中只有向答案对齐效果最好，加多的反而干扰；在其情绪轮判断体系下，think没有比有好；控制回答长度来避免通过输出很多情绪词来增加得分的方法。&lt;/p&gt;
+&lt;h1 id=&#34;开题设想&#34;&gt;开题设想
+&lt;/h1&gt;&lt;p&gt;目前有几个改进情绪识别任务的想法：&lt;/p&gt;
+&lt;p&gt;1、利用“情绪轮”（1980年 心理学家 Robert Plutchik 提出八种基本情绪），对数据进行两次处理，第一次判断内圈情绪；第二次判断对应的外圈情绪。这个过程可以是硬路由（第二次只在对应的选项里挑）和软约束（推理所有细类情绪，但粗类对应的细类权重更高）&lt;/p&gt;
+&lt;p&gt;对应论文：&lt;a class=&#34;link&#34; href=&#34;https://www.sciencedirect.com/science/article/pii/S0950705126007707&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;MoWER&lt;/a&gt;(情绪轮构建结构化情绪标签、改善相似情绪的决策边界)和&lt;a class=&#34;link&#34; href=&#34;https://aclanthology.org/2026.acl-long.1875&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;EMART&lt;/a&gt;(情绪轮、情绪之间的连续接近关系、音频文本互补)，&lt;/p&gt;
+&lt;p&gt;2、通过猜测“目的”去反推“情绪”，例如角色的目的是表达疲惫，即使微笑也是“苦笑”。这个和之前Nano-EmoX提到的MIR（意图识别）任务很像，MIntRec数据集可以支持研究。&lt;/p&gt;
+&lt;p&gt;相近论文：&lt;a class=&#34;link&#34; href=&#34;https://aclanthology.org/2026.findings-acl.1012&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;JX4MEI&lt;/a&gt;(同时识别情绪和意图，还解释二者为什么会共同出现)&lt;/p&gt;
+&lt;p&gt;3、难样本挖掘：专门选择相近的易混淆情绪样本，学习它们的差&lt;/p&gt;
+&lt;p&gt;相近论文：&lt;a class=&#34;link&#34; href=&#34;https://aclanthology.org/2025.acl-long.247&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TACO&lt;/a&gt;(利用聚类寻找比较难区分的样本)&lt;/p&gt;
+&lt;p&gt;4、动态情绪关系建模&lt;/p&gt;
+&lt;p&gt;虽然不太懂，但大概是说情绪之间的相似度是动态的：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;某些 Happy 样本可能与 Excited 非常相似。&lt;/li&gt;
+&lt;li&gt;某些 Happy 样本可能与 Content 非常相似。&lt;/li&gt;
+&lt;li&gt;不同说话人的情绪表达方式也可能不同。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;可以考虑根据当前样本的特征、模型混淆情况以及训练阶段，动态选择困难负样本和调整类别间隔。&lt;/p&gt;
+&lt;p&gt;相近论文：&lt;a class=&#34;link&#34; href=&#34;https://aclanthology.org/2025.acl-srw.55&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;HyCoEM&lt;/a&gt;(通过双曲空间表示和自适应相似负样本选择，处理相近情绪类别的区分问题)&lt;/p&gt;
+&lt;p&gt;5、轻量化方向&lt;/p&gt;
+&lt;p&gt;这个方向目前还比较浅，有一些对基础情绪识别的模型，但细致的基本没有。&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>261106</title>
         <link>https://starrydreamawa.github.io/hugo-stack.github.io/p/261106/</link>
         <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>

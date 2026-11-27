@@ -53,7 +53,7 @@
 &lt;li&gt;数据采集：分为实验室采集、现有影视资料、自然采集。VR也能采集，身临其境。&lt;/li&gt;
 &lt;li&gt;预处理：对不同模态的原始数据进行清洗、去噪、分段、归一化等处理，统一数据格式。&lt;/li&gt;
 &lt;li&gt;特征提取：从原始数据中提取情感相关信息。&lt;/li&gt;
-&lt;li&gt;特征选择：从提取的特征中筛选有效信息，减少冗余、降低计算开销。现在端到端的训练经常没有这一步。&lt;/li&gt;
+&lt;li&gt;特征选择：从提取的特征中筛选有效信息，减少冗余、降低计算开销。现在端到端的训练能够自行降低冗余信息的权重，所以经常没有这一步。&lt;/li&gt;
 &lt;li&gt;情感识别：通过特征推理出情绪标签。&lt;/li&gt;
 &lt;li&gt;评价：合理对结果评分，反推训练。&lt;/li&gt;
 &lt;li&gt;应答：在实践场景中进行回复或者工作。&lt;/li&gt;
@@ -70,10 +70,10 @@ flowchart LR
     B2 --&amp;gt; B3[&amp;#34;多模态协同感知&amp;#34;]
 
     A --&amp;gt; C[&amp;#34;预处理&amp;#34;]
-    C --&amp;gt; C1[&amp;#34;音频&amp;lt;br/&amp;gt;· 降噪&amp;lt;br/&amp;gt;· 分割&amp;lt;br/&amp;gt;· 滤波技术&amp;lt;br/&amp;gt;· 图像转换&amp;lt;br/&amp;gt;· 采样&amp;lt;br/&amp;gt;· 变换技术&amp;lt;br/&amp;gt;· 补零&amp;#34;]
-    C --&amp;gt; C2[&amp;#34;视觉&amp;lt;br/&amp;gt;· 背景去除&amp;lt;br/&amp;gt;· 人脸检测&amp;lt;br/&amp;gt;· 面部关键点检测&amp;lt;br/&amp;gt;· 关键帧提取&amp;lt;br/&amp;gt;· 分割&amp;lt;br/&amp;gt;· 头部姿态校正&amp;lt;br/&amp;gt;· 对齐&amp;lt;br/&amp;gt;· 滤波&amp;lt;br/&amp;gt;· 数据增强&amp;#34;]
-    C --&amp;gt; C3[&amp;#34;信号&amp;lt;br/&amp;gt;· 异常值去除&amp;lt;br/&amp;gt;· 归一化&amp;lt;br/&amp;gt;· 滤波技术&amp;lt;br/&amp;gt;· 信号分解&amp;lt;br/&amp;gt;· 去趋势&amp;lt;br/&amp;gt;· 分割&amp;lt;br/&amp;gt;· 独立成分分析&amp;lt;br/&amp;gt;· 亮度消除&amp;#34;]
-    C --&amp;gt; C4[&amp;#34;文本&amp;lt;br/&amp;gt;· 话语分割&amp;lt;br/&amp;gt;· 词干提取&amp;lt;br/&amp;gt;· 词性标注&amp;lt;br/&amp;gt;· 词嵌入&amp;#34;]
+    C --&amp;gt; C1[&amp;#34;音频: 降噪、分割、滤波技术、图像转换、采样、变换技术、补零&amp;#34;]
+    C --&amp;gt; C2[&amp;#34;视觉：背景去除、人脸检测、面部关键点检测、关键帧提取、分割、头部姿态校正、对齐、滤波、数据增强&amp;#34;]
+    C --&amp;gt; C3[&amp;#34;信号：异常值去除、归一化、滤波技术、信号分解、去趋势、分割、独立成分分析、亮度消除&amp;#34;]
+    C --&amp;gt; C4[&amp;#34;文本：话语分割、词干提取、词性标注、词嵌入&amp;#34;]
 
     A --&amp;gt; D[&amp;#34;模型架构演进&amp;#34;]
     D --&amp;gt; D1[&amp;#34;人工特征&amp;#34;]
@@ -205,7 +205,7 @@ flowchart LR
     B1 --&amp;gt; B11[&amp;#34;去噪、分段、归一化&amp;#34;]
     B11 --&amp;gt; B12[&amp;#34;人脸检测、语音处理、文本编码&amp;#34;]
     B --&amp;gt; B2[&amp;#34;特征表示学习&amp;#34;]
-    B2 --&amp;gt; B21[&amp;#34;人工特征：MFCC、LBP、统计特征等&amp;#34;]
+    B2 --&amp;gt; B21[&amp;#34;人工特征：MFCC (音频)、LBP (视频)、统计特征等&amp;#34;]
     B21 --&amp;gt; B22[&amp;#34;深度特征：CNN、RNN、Transformer&amp;#34;]
     B --&amp;gt; B3[&amp;#34;特征筛选与优化&amp;#34;]
     B3 --&amp;gt; B31[&amp;#34;冗余特征去除、特征选择、降维&amp;#34;]
@@ -214,15 +214,8 @@ flowchart LR
     B41 --&amp;gt; B42[&amp;#34;Accuracy、F1、MAE、CCC等&amp;#34;]
 
     %% 2 Fusion
-    C --&amp;gt; C1[&amp;#34;融合层次&amp;#34;]
-    C1 --&amp;gt; C11[&amp;#34;特征级：拼接、联合表示&amp;#34;]
-    C11 --&amp;gt; C12[&amp;#34;决策级：预测结果融合&amp;#34;]
-    C12 --&amp;gt; C13[&amp;#34;混合级：多阶段融合&amp;#34;]
-    C13 --&amp;gt; C14[&amp;#34;模型级：端到端融合&amp;#34;]
-    C --&amp;gt; C2[&amp;#34;融合机制&amp;#34;]
-    C2 --&amp;gt; C21[&amp;#34;注意力机制与跨模态交互&amp;#34;]
-    C21 --&amp;gt; C22[&amp;#34;动态权重与模态重要性分配&amp;#34;]
-    C22 --&amp;gt; C23[&amp;#34;主模态引导与专家网络&amp;#34;]
+    C --&amp;gt; C1[&amp;#34;原理&amp;#34;]
+    C1 --&amp;gt; C11[&amp;#34;上面的表写了&amp;#34;]
     C --&amp;gt; C3[&amp;#34;代表方向&amp;#34;]
     C3 --&amp;gt; C31[&amp;#34;MMTr：主模态引导融合&amp;#34;]
     C31 --&amp;gt; C32[&amp;#34;Nano-EmoX：多专家与门控融合&amp;#34;]
@@ -287,13 +280,6 @@ flowchart LR
     G3 --&amp;gt; G31[&amp;#34;ERV：情绪标签与解释一致性&amp;#34;]
     G31 --&amp;gt; G32[&amp;#34;AffectGPT：答案对齐与奖励优化&amp;#34;]
     G32 --&amp;gt; G33[&amp;#34;JoPR：对话情绪感知与训练策略&amp;#34;]
-
-    %% Application
-    A --&amp;gt; H[&amp;#34;面向实际应用的约束&amp;#34;]
-    H --&amp;gt; H1[&amp;#34;真实场景：噪声、遮挡、自然表达&amp;#34;]
-    H1 --&amp;gt; H2[&amp;#34;部署：轻量化、低延迟、低功耗&amp;#34;]
-    H2 --&amp;gt; H3[&amp;#34;安全：隐私、误识别、不确定性&amp;#34;]
-    H3 --&amp;gt; H4[&amp;#34;应用：老年人情感感知与关怀机器人&amp;#34;]
 &lt;/pre&gt;
 &lt;p&gt;太多了没看完，留到下周吧&lt;/p&gt;
 </description>

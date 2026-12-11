@@ -179,8 +179,10 @@
 &gt;&lt;/p&gt;
 &lt;h2 id=&#34;难样本对对比学习&#34;&gt;难样本对对比学习
 &lt;/h2&gt;&lt;p&gt;数据集中两个标签一致的数据称为&lt;strong&gt;正样本对&lt;/strong&gt;，两个不一致的成为&lt;strong&gt;负样本对&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;-难正样本：标签相同，但模型提取的特征相似度较低。（模型误将同一类识别为不同类）
--难负样本：标签不同，但模型提取的特征相似度较高。（模型误将不同类识别为同一类）&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;难正样本：标签相同，但模型提取的特征相似度较低。（模型误将同一类识别为不同类）&lt;/li&gt;
+&lt;li&gt;难负样本：标签不同，但模型提取的特征相似度较高。（模型误将不同类识别为同一类）&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;显然难样本更值得学习，因为它们代表了模型不成熟的部分。&lt;/p&gt;
 &lt;p&gt;在实践中，会将一个batch中的数据结果（通常为向量）彼此计算差距（余弦相似度），然后计算出难样本对，着重学习这些。&lt;/p&gt;
 &lt;p&gt;虽然看起来Loss大小也能判断出难样本对，但是这种思想有很多其他用途：&lt;/p&gt;
@@ -193,6 +195,10 @@
 &lt;/h2&gt;&lt;p&gt;还没看懂&lt;/p&gt;
 &lt;h2 id=&#34;问题&#34;&gt;问题
 &lt;/h2&gt;&lt;p&gt;该方法仅针对&lt;strong&gt;文本&lt;/strong&gt;，目前没有多模态。&lt;/p&gt;
+&lt;h1 id=&#34;会后总结&#34;&gt;会后总结
+&lt;/h1&gt;&lt;p&gt;调研是否有多模态情绪感知方向的论文已经做过了embedding方面的优化&lt;/p&gt;
+&lt;p&gt;调研AffectGPT架构能否兼容这篇论文的架构&lt;/p&gt;
+&lt;p&gt;然后再跑&lt;/p&gt;
 </description>
         </item>
         <item>
